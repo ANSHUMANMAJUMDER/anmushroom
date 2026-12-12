@@ -7,7 +7,7 @@ Usage:
   python build_seo.py --src index.html --base https://USERNAME.github.io/REPO --out site
   (custom domain)  python build_seo.py --src index.html --base https://www.arqomira.com --out site --cname www.arqomira.com
 """
-import re, sys, json, base64, argparse
+import re, sys, json, base64, argparse, shutil
 from pathlib import Path
 from html import escape
 
@@ -43,7 +43,10 @@ if m:
         found[k] = fn
     newmap = "const IMG=" + json.dumps({k: "images/" + v for k, v in found.items()}) + ";"
     src = src.replace(m.group(0), newmap)
-    if "hero" in found:
+    custom_og = Path("assets/og-share.jpg")
+    if custom_og.exists():
+        shutil.copy2(custom_og, out / "images" / "og-share.jpg")
+    elif "hero" in found:
         (out / "images" / "og-share.jpg").write_bytes((out / "images" / found["hero"]).read_bytes())
 
 # ---------- 2. code changes ----------
@@ -97,20 +100,20 @@ FAQ = [("What products does Arqomira offer?", "Arqomira offers oyster mushroom p
  ("Can I become a distributor?", "Send a Distributor Enquiry from the Contact page and our team will get back to you.")]
 
 PAGES = {  # key: (file, title, description, h1, indexable)
- "home": ("index.html", "Arqomira Pvt Ltd | Oyster Mushrooms, Spices & Masalas | ANMushroom Hub",
-  "Arqomira Pvt Ltd offers fresh and dried oyster mushrooms, mushroom powder (ANMushroom Hub) and turmeric, chilli, coriander, cumin and garam masala. Retail and wholesale enquiries welcome.",
+ "home": ("index.html", "Arqomira | Oyster Mushrooms, Spices & Masalas",
+  "Explore oyster mushrooms, mushroom powder, turmeric, chilli, coriander, cumin and garam masala from Arqomira. Retail and wholesale enquiries welcome.",
   "From Nature to Your Kitchen, Quality You Can Trust.", True),
  "about": ("about.html", "About Arqomira | Mushroom Cultivation & Spice Products",
   "Learn about Arqomira Pvt Ltd, ANMushroom Hub and our spices and masalas range: our mission, vision and approach.", "About Arqomira Pvt Ltd", True),
  "mushrooms": ("mushrooms.html", "Oyster Mushrooms: Fresh, Dried & Powder | ANMushroom Hub",
   "Fresh oyster mushrooms, dried oyster mushrooms and oyster mushroom powder from ANMushroom Hub. Multiple pack sizes, bulk and wholesale enquiries.",
   "Oyster Mushrooms by ANMushroom Hub", True),
- "spices": ("spices.html", "Spices & Masalas: Turmeric, Chilli, Coriander, Cumin, Garam Masala | Arqomira",
+ "spices": ("spices.html", "Spices & Masalas | Turmeric, Chilli & Garam Masala",
   "Powdered turmeric, red chilli, coriander, cumin and garam masala for everyday cooking. Multiple pack sizes; retail and wholesale.",
   "Spices & Masalas by Arqomira", True),
- "contact": ("contact.html", "Contact Arqomira | Enquiries, Bulk Orders & Distributorship",
+ "contact": ("contact.html", "Contact Arqomira | Bulk Orders & Product Enquiries",
   "Call or WhatsApp Arqomira for pricing, bulk orders, retail partnerships and distributor enquiries.", "Contact Arqomira", True),
- "faq": ("faq.html", "FAQ | Arqomira Pvt Ltd", "Answers about our mushroom products, spices, pack sizes, bulk orders and delivery.", "Frequently Asked Questions", True),
+ "faq": ("faq.html", "FAQ | Arqomira Mushroom Products & Spices", "Answers about Arqomira mushroom products, spices, pack sizes, bulk orders and delivery enquiries.", "Frequently Asked Questions", True),
  "privacy": ("privacy.html", "Privacy Policy | Arqomira Pvt Ltd", "Privacy policy of Arqomira Pvt Ltd.", "Privacy Policy", a.index_legal),
  "terms": ("terms.html", "Terms & Conditions | Arqomira Pvt Ltd", "Terms and conditions of Arqomira Pvt Ltd.", "Terms & Conditions", a.index_legal),
  "shipping": ("shipping.html", "Shipping & Delivery | Arqomira Pvt Ltd", "Shipping and delivery information for Arqomira Pvt Ltd.", "Shipping & Delivery Policy", a.index_legal),
@@ -118,7 +121,7 @@ PAGES = {  # key: (file, title, description, h1, indexable)
 }
 
 def url_of(k): return BASE + "/" if k == "home" else f"{BASE}/{PAGES[k][0]}"
-def imgurl(pid): return f"{BASE}/images/{found.get(pid, NAMES[pid] + '.jpg')}"
+def imgurl(pid): return f"{BASE}/images/{found[pid]}" if pid in found else None
 ORG = {"@type": "Organization", "@id": BASE + "/#org", "name": "Arqomira Pvt Ltd",
        "alternateName": ["ANMushroom Hub", "Spices & Masalas by Arqomira"], "url": BASE + "/",
        "logo": BASE + "/images/icon.svg", "telephone": "+91-6291086190", "areaServed": "IN",
@@ -135,10 +138,14 @@ def jsonld(k):
             {"@type": "ListItem", "position": 2, "name": PAGES[k][3], "item": url_of(k)}]})
     if k in ("home", "mushrooms", "spices"):
         want = {"home": "ms", "mushrooms": "m", "spices": "s"}[k]
-        items = [{"@type": "ListItem", "position": i + 1, "item": {
-            "@type": "Product", "name": n, "description": d, "image": imgurl(pid),
-            "brand": {"@type": "Brand", "name": "ANMushroom Hub" if t == "m" else "Arqomira"}}}
-            for i, (t, pid, n, d, _) in enumerate([p for p in PRODUCTS if p[0] in want])]
+        items = []
+        for i, (t, pid, n, d, _) in enumerate([p for p in PRODUCTS if p[0] in want]):
+            item = {"@type": "Thing", "name": n, "description": d,
+                    "brand": {"@type": "Brand", "name": "ANMushroom Hub" if t == "m" else "Arqomira"}}
+            image_url = imgurl(pid)
+            if image_url:
+                item["image"] = image_url
+            items.append({"@type": "ListItem", "position": i + 1, "item": item})
         g.append({"@type": "ItemList", "name": "Arqomira product range", "itemListElement": items})
     if k == "faq":
         g.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in FAQ]})
@@ -152,6 +159,7 @@ def head(k):
     gsc = f'<meta name="google-site-verification" content="{escape(a.gsc)}">\n' if a.gsc else ""
     return f'''<title>{t}</title>
 <meta name="description" content="{d}">
+<meta name="author" content="Arqomira Pvt Ltd">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#214E34">
@@ -163,11 +171,13 @@ def head(k):
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{u}">
 <meta property="og:image" content="{BASE}/images/og-share.jpg">
+<meta property="og:image:alt" content="Arqomira Pvt Ltd food products and brand imagery">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{BASE}/images/og-share.jpg">
+<meta name="twitter:image:alt" content="Arqomira Pvt Ltd food products and brand imagery">
 {pre}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
