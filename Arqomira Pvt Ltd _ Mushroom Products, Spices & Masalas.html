@@ -68,6 +68,15 @@ header.sc{box-shadow:var(--sh)}
 .cl{display:flex;align-items:center;gap:10px}.cl .i{color:var(--g2)}
 .dotsep{display:inline-block;width:.45em;height:.45em;margin:0 1em;vertical-align:.1em;background:var(--gold,#d4a62a);transform:rotate(45deg);border-radius:2px}
 .fab .i{width:30px;height:30px;color:#fff}.ico .i{width:20px;height:20px;vertical-align:middle}
+#pre{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(160deg,#1c4a31,#12301f);color:#f8f5ec;transition:opacity .6s ease,visibility .6s}
+#pre.out{opacity:0;visibility:hidden}
+#pre .pb{text-align:center}#pre .pl{width:84px;height:84px;margin:0 auto 18px;animation:pbob 1.6s ease-in-out infinite}
+#pre .pn{font:600 1.35rem "Playfair Display",serif;letter-spacing:.32em;padding-left:.32em}
+#pre .pt{width:150px;height:3px;border-radius:9px;background:rgba(255,255,255,.18);margin:18px auto 0;overflow:hidden}#pre .pt i{display:block;height:100%;width:40%;border-radius:9px;background:#d4a62a;animation:pbar 1.2s ease-in-out infinite}
+@keyframes pbar{0%{transform:translateX(-110%)}100%{transform:translateX(350%)}}
+@keyframes pbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05)}}
+html.ld,html.ld body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){#pre .pl,#pre .pt i{animation:none}#pre{transition:none}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{border:1px solid var(--line);background:none;color:inherit;border-radius:99px;padding:4px 12px;font:500 .8rem Inter;cursor:pointer;transition:.2s}
 .chip.on{background:var(--g1);color:#fff;border-color:var(--g1)}
@@ -111,6 +120,8 @@ footer a{text-decoration:none;opacity:.85}footer a:hover{opacity:1;text-decorati
 </style>
 </head>
 <body>
+<div id="pre" role="status" aria-live="polite" aria-label="Loading Arqomira"><div class="pb"><svg class="pl" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f8f5ec"/><path d="M20 31C12 28 10 18 20 8c10 10 8 20 0 23z" fill="#3f7a4f"/><path d="M20 12v19" stroke="#f8f5ec" stroke-width="1.6"/></svg><div class="pn">ARQOMIRA</div><div class="pt"><i></i></div></div></div>
+<script>document.documentElement.classList.add("ld");setTimeout(function(){var p=document.getElementById("pre");if(p){p.classList.add("out");document.documentElement.classList.remove("ld")}},6000)</script>
 <header id="hd"><div class="wrap nav">
 <a class="logo" href="#home" aria-label="Arqomira home"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#214E34"/><path d="M20 31C12 28 10 18 20 8c10 10 8 20 0 23z" fill="#80A96B"/><path d="M20 12v19" stroke="#F8F5EC" stroke-width="1.6"/></svg>ARQOMIRA</a>
 <ul id="menu"><li><a href="#home" data-r="home">Home</a></li><li><a href="#about" data-r="about">About Us</a></li><li><a href="#mushrooms" data-r="mushrooms">Mushrooms</a></li><li><a href="#spices" data-r="spices">Spices &amp; Masalas</a></li><li><a href="#contact" data-r="contact">Contact Us</a></li></ul>
@@ -272,6 +283,11 @@ addEventListener("hashchange",render);
 $("#fab").href=wa("Hello Arqomira, I would like to know more about your products.");$("#fw").href=wa("Hello Arqomira, I have an enquiry.");
 render();
 $("#bg").innerHTML=ic("menu");$("#th").innerHTML=ic("contrast");$("#fab").innerHTML=ic("chat");
+(function(){var t0=performance.now(),done=0,MIN=900;function hide(){if(done)return;done=1;var p=document.getElementById("pre");if(!p)return;var w=Math.max(0,MIN-(performance.now()-t0));setTimeout(function(){p.classList.add("out");document.documentElement.classList.remove("ld");setTimeout(function(){p.remove()},800)},w)}
+var imgs=[].slice.call(document.querySelectorAll("img")).filter(function(i){return !i.complete}).map(function(i){return new Promise(function(r){i.onload=i.onerror=r})}),
+fonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),
+win=document.readyState=="complete"?Promise.resolve():new Promise(function(r){addEventListener("load",r)});
+Promise.all([win,fonts].concat(imgs)).then(function(){requestAnimationFrame(function(){requestAnimationFrame(hide)})});setTimeout(hide,4500)})();
 </script>
 </body>
 </html>
