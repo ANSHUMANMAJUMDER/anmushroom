@@ -1,1 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><radialGradient id="m" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#a9a05a" stop-opacity=".75"/><stop offset=".45" stop-color="#a9a05a"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d2c3"/></linearGradient></defs><rect width="400" height="300" fill="#efe6d2"/><ellipse cx="200" cy="232" rx="120" ry="14" fill="#000" opacity=".2"/><path d="M82 160h236c0 62-52 92-118 92S82 222 82 160z" fill="url(#b)"/><ellipse cx="200" cy="160" rx="118" ry="22" fill="#efe9dc"/><ellipse cx="200" cy="162" rx="102" ry="17" fill="#a9a05a" opacity=".85"/><path d="M104 161C120 126 160 112 200 112S280 126 296 161C270 176 130 176 104 161z" fill="url(#m)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf6ed"/><stop offset="1" stop-color="#e9ddc8"/>
+    </linearGradient>
+    <radialGradient id="powder" cx="42%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#d9bd8e"/><stop offset=".48" stop-color="#b9925f"/><stop offset="1" stop-color="#86613c"/>
+    </radialGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5eee2"/><stop offset=".42" stop-color="#c9b69b"/><stop offset="1" stop-color="#8d7861"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#c8b69e"/><stop offset="1" stop-color="#8e7a63"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="specks" width="31" height="27" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="7" r="1.7" fill="#6e4c2e" opacity=".42"/>
+      <circle cx="19" cy="17" r="1.2" fill="#f0d7aa" opacity=".7"/>
+      <circle cx="27" cy="4" r="1" fill="#704e30" opacity=".32"/>
+      <path d="M10 22l3-1" stroke="#65472c" stroke-width="1" opacity=".35"/>
+    </pattern>
+    <radialGradient id="seed" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#d9c49a"/><stop offset="1" stop-color="#92784e"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <ellipse cx="590" cy="716" rx="365" ry="60" fill="#5d4933" opacity=".22" filter="url(#shadow)"/>
+
+  <!-- scattered coriander seeds -->
+  <g fill="url(#seed)" stroke="#806a45" stroke-width="2" opacity=".96">
+    <ellipse cx="284" cy="650" rx="20" ry="14" transform="rotate(-28 284 650)"/>
+    <ellipse cx="325" cy="681" rx="17" ry="12" transform="rotate(22 325 681)"/>
+    <ellipse cx="878" cy="650" rx="20" ry="14" transform="rotate(34 878 650)"/>
+    <ellipse cx="923" cy="686" rx="17" ry="12" transform="rotate(-18 923 686)"/>
+    <ellipse cx="806" cy="711" rx="14" ry="10" transform="rotate(12 806 711)"/>
+  </g>
+  <g fill="none" stroke="#705b3c" stroke-width="1.5" opacity=".7">
+    <path d="M270 650q14-9 28 2M315 681q12-8 22 0M865 650q14-8 27 3M912 686q12-8 22 0"/>
+  </g>
+
+  <!-- ceramic bowl -->
+  <path d="M258 500 C285 705 400 786 600 786 C800 786 915 705 942 500Z" fill="url(#bowl)" stroke="#8b7861" stroke-width="5"/>
+  <path d="M278 545 C350 650 448 693 600 693 C752 693 850 650 922 545" fill="none" stroke="#fff8ec" stroke-width="9" opacity=".45"/>
+  <ellipse cx="600" cy="502" rx="345" ry="94" fill="url(#rim)" stroke="#8c7860" stroke-width="5"/>
+  <ellipse cx="600" cy="493" rx="323" ry="76" fill="#6e5237"/>
+
+  <!-- coriander powder mound -->
+  <path d="M282 500 C332 467 364 438 416 421 C466 404 485 356 550 345 C618 333 649 372 706 386 C766 401 837 442 916 500 C845 544 754 566 600 568 C445 568 350 545 282 500Z" fill="url(#powder)"/>
+  <path d="M282 500 C332 467 364 438 416 421 C466 404 485 356 550 345 C618 333 649 372 706 386 C766 401 837 442 916 500 C845 544 754 566 600 568 C445 568 350 545 282 500Z" fill="url(#specks)" opacity=".82"/>
+  <path d="M405 454q74-52 133-65M565 378q53-10 96 17M700 424q70 18 113 52" fill="none" stroke="#f0d5a6" stroke-width="8" stroke-linecap="round" opacity=".28"/>
+  <ellipse cx="600" cy="501" rx="321" ry="67" fill="none" stroke="#e8d5b8" stroke-width="4" opacity=".42"/>
+
+  <!-- fine powder spill -->
+  <g fill="#a98252" opacity=".8">
+    <circle cx="374" cy="585" r="4"/><circle cx="393" cy="597" r="3"/><circle cx="421" cy="583" r="2.5"/>
+    <circle cx="788" cy="585" r="3.5"/><circle cx="813" cy="597" r="2.5"/><circle cx="838" cy="581" r="3"/>
+    <circle cx="470" cy="607" r="2.5"/><circle cx="735" cy="609" r="2"/>
+  </g>
+
+  <!-- coriander sprig -->
+  <g transform="translate(900 220) rotate(17)" fill="none" stroke="#60784a" stroke-width="5" stroke-linecap="round">
+    <path d="M0 155Q-8 85 18 5"/>
+    <path d="M7 111Q-55 94-73 54M9 86Q63 69 77 28M12 55Q-35 38-40 5M15 28Q47 11 48-17"/>
+  </g>
+  <g transform="translate(900 220) rotate(17)" fill="#829767" stroke="#536d40" stroke-width="2">
+    <path d="M-72 54Q-117 24-103-10Q-66 0-72 54Z"/>
+    <path d="M-39 5Q-75-34-48-62Q-13-37-39 5Z"/>
+    <path d="M77 28Q115-8 143 15Q121 52 77 28Z"/>
+    <path d="M48-17Q63-60 99-49Q95-13 48-17Z"/>
+    <path d="M-73 54Q-90 26-103-10M-39 5Q-48-31-48-62M77 28Q112 17 143 15M48-17Q78-40 99-49" fill="none" stroke="#d2dfb7" stroke-width="2"/>
+  </g>
+
+  <!-- small label -->
+  <text x="600" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="27" letter-spacing="7" fill="#786348">FRESHLY GROUND</text>
+  <text x="600" y="169" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="bold" letter-spacing="3" fill="#58442f">CORIANDER POWDER</text>
+  <path d="M385 193H815" stroke="#b59a72" stroke-width="2"/>
+  <text x="600" y="835" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="4" fill="#786348">WARM • EARTHY • AROMATIC</text>
+</svg>
